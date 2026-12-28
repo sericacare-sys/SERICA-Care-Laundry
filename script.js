@@ -370,6 +370,18 @@ contactForm.addEventListener('submit', async e => {
 
   setSubmitState('loading');
 
+  /* Data Layer — validated submission attempt */
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'early_access_submit',
+      form_id: 'contactForm',
+      lead_type: 'early_access'
+    });
+  } catch (trackingError) {
+    console.warn('Form submission tracking unavailable.');
+  }
+
   try {
     const response = await fetch('/api/early-access', {
       method:  'POST',
