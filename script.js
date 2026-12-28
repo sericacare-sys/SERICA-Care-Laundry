@@ -388,11 +388,23 @@ contactForm.addEventListener('submit', async e => {
         /* Username already in Sheets — show appropriate message */
         showAlreadyRegisteredModal();
         /* Do NOT reset the form so the user can see their entries */
-      } else {
+          } else {
         /* New registration saved to Sheets */
         showSuccessModal(fullName);
         contactForm.reset();
         clearErrors();
+
+        /* Data Layer — confirmed new lead */
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'early_access_success',
+            form_id: 'contactForm',
+            lead_type: 'early_access'
+          });
+        } catch (trackingError) {
+          console.warn('Lead tracking unavailable.');
+        }
       }
     } else {
       /* Server returned an error or ok !== true — show message, preserve inputs */
