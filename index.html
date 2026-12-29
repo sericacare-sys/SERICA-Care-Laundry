@@ -74,7 +74,7 @@
           <a href="#how-it-works">How It Works</a>
           <a href="#coverage">Coverage</a>
           <a href="#services">Services</a>
-          <a href="#early-access">Early Access</a>
+          <a href="#membership">Membership</a>
         </div>
 
         <!-- Mobile-only: primary CTA -->
@@ -144,8 +144,10 @@
           Professional clothing care designed to bring peace of mind,
           convenience, and transparency.
         </p>
+        <p class="hero-membership-note">Planned launch offer: 10% extra membership service balance.</p>
 
         <!-- ── Inline Early Access form — above the fold ── -->
+        <div id="early-access" class="registration-anchor" aria-hidden="true"></div>
         <form
           class="hero-form"
           id="contactForm"
@@ -203,12 +205,10 @@
           <p class="hero-form-submit-error" id="submitError" role="alert" aria-live="polite"></p>
 
           <p class="hero-form-privacy hero-form-privacy--centered">
-            Your information will only be used for SERICA Care Early Access.&#32;<button
-              type="button"
-              class="pp-trigger"
-              id="privacyPolicyTrigger"
-              aria-haspopup="dialog"
-            >Read our Privacy Policy</button>
+            Your registration details help us evaluate interest in SERICA Care and share Early Access updates.
+            For details about data use and your privacy rights, including GDPR rights where applicable,
+            <a href="#privacyPolicyModal" class="pp-trigger" id="privacyPolicyTrigger"
+               aria-haspopup="dialog" aria-controls="privacyPolicyModal">read our Privacy Policy</a>.
           </p>
         </form><!-- /hero-form -->
 
@@ -321,90 +321,70 @@
       <!-- Benefit cards — four USP pillars -->
       <div class="benefit-grid benefit-grid--four">
 
-        <!-- USP 1 — Professional Garment Care -->
-        <div class="benefit-card">
-          <div class="benefit-icon-wrap" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                 stroke-linejoin="round" width="28" height="28">
-              <path d="M12 3a2 2 0 0 1 2 2c0 .93-.63 1.71-1.5 1.94V8l8.5 6H3L11.5 8V6.94A2 2 0 0 1 12 3z"/>
-              <path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>
-            </svg>
+        <article class="benefit-card">
+          <div class="benefit-card-top">
+            <div class="benefit-icon-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="1.55" stroke-linecap="round"
+                   stroke-linejoin="round" width="34" height="34">
+                <path d="M11 5 6 7 2.5 13.5 8 16.5 10 13v14h12V13l2 3.5 5.5-3L26 7l-5-2"/>
+                <path d="M11 5a5 5 0 0 0 10 0M13 23h6"/>
+              </svg>
+            </div>
           </div>
-          <div class="benefit-index" aria-hidden="true">01</div>
           <h3 class="benefit-title">Professional Garment Care</h3>
-          <p class="benefit-desc">
-            Garment care tailored to each fabric type, material characteristics,
-            care labels, and individual treatment requirements — designed to
-            preserve the quality of your favorite clothing.
-          </p>
-          <div class="benefit-line" aria-hidden="true"></div>
-        </div>
+          <p class="benefit-desc">Planned fabric-specific care guided by material characteristics, care labels and individual treatment needs to help protect your favorite clothing.</p>
+        </article>
 
-        <!-- USP 2 — Digital Transparency -->
-        <div class="benefit-card benefit-card--featured">
-          <div class="benefit-icon-wrap" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                 stroke-linejoin="round" width="28" height="28">
-              <path d="M3 12h4l3-8 4 16 3-8h4"/>
-            </svg>
+        <article class="benefit-card benefit-card--featured">
+          <div class="benefit-card-top">
+            <div class="benefit-icon-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="1.55" stroke-linecap="round"
+                   stroke-linejoin="round" width="34" height="34">
+                <rect x="8" y="3" width="16" height="26" rx="3"/>
+                <path d="M13 7h6M14 25h4M12 12h2m-2 5h2m-2 5h2M17 12h3m-3 5h3"/>
+                <path d="m17 21 1.5 1.5L21 20"/>
+              </svg>
+            </div>
+            <span class="benefit-featured-tag">Signature<br />Feature</span>
           </div>
-          <div class="benefit-index" aria-hidden="true">02</div>
           <h3 class="benefit-title">Digital Transparency</h3>
-          <p class="benefit-desc">
-            Planned digital laundry status tracking that lets you follow
-            your order's progress from garment reception through to delivery —
-            providing greater visibility and peace of mind.
-          </p>
-          <div class="benefit-line" aria-hidden="true"></div>
-          <span class="benefit-featured-tag">Our Signature Feature</span>
-        </div>
+          <p class="benefit-desc">Planned digital status tracking from garment reception to delivery, designed to give you visibility at every stage of care.</p>
+        </article>
 
-        <!-- USP 3 — Effortless Convenience -->
-        <div class="benefit-card">
-          <div class="benefit-icon-wrap" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                 stroke-linejoin="round" width="28" height="28">
-              <rect x="1" y="3" width="15" height="13" rx="1"/>
-              <path d="M16 8h4l3 5v3h-7V8z"/>
-              <circle cx="5.5" cy="18.5" r="2.5"/>
-              <circle cx="18.5" cy="18.5" r="2.5"/>
-            </svg>
+        <article class="benefit-card">
+          <div class="benefit-card-top">
+            <div class="benefit-icon-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="1.55" stroke-linecap="round"
+                   stroke-linejoin="round" width="34" height="34">
+                <path d="M3 8h16v15h-7.5M6.5 23H3V8M19 12h6l4 5v6h-3.5M19 23h1.5M22 12v6h7"/>
+                <circle cx="9" cy="24" r="2.5"/>
+                <circle cx="23" cy="24" r="2.5"/>
+                <path d="M6 13h8M6 17h5"/>
+              </svg>
+            </div>
           </div>
-          <div class="benefit-index" aria-hidden="true">03</div>
           <h3 class="benefit-title">Effortless Convenience</h3>
-          <p class="benefit-desc">
-            Planned pickup and delivery designed for busy professionals
-            and families — reducing the time and effort required to manage
-            laundry, so you can focus on what matters most.
-          </p>
-          <div class="benefit-line" aria-hidden="true"></div>
-        </div>
+          <p class="benefit-desc">Planned pickup and delivery in BSD City, designed around the routines of busy professionals and families.</p>
+        </article>
 
-        <!-- USP 4 — Digital Garment Documentation -->
-        <div class="benefit-card">
-          <div class="benefit-icon-wrap" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                 stroke-linejoin="round" width="28" height="28">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-              <polyline points="10 9 9 9 8 9"/>
-            </svg>
+        <article class="benefit-card">
+          <div class="benefit-card-top">
+            <div class="benefit-icon-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"
+                   stroke="currentColor" stroke-width="1.55" stroke-linecap="round"
+                   stroke-linejoin="round" width="34" height="34">
+                <path d="M11 5H8a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/>
+                <rect x="11" y="3" width="10" height="5" rx="1.5"/>
+                <path d="m10 14 2 2 4-4m-6 9 2 2 4-4M19 14h3M19 21h3"/>
+              </svg>
+            </div>
           </div>
-          <div class="benefit-index" aria-hidden="true">04</div>
           <h3 class="benefit-title">Garment Documentation</h3>
-          <p class="benefit-desc">
-            Planned garment identification and digital recordkeeping upon
-            collection — improving traceability and reducing handling errors
-            so your clothing is always accounted for.
-          </p>
-          <div class="benefit-line" aria-hidden="true"></div>
-        </div>
+          <p class="benefit-desc">Planned garment identification and digital records upon collection, designed to improve traceability and reduce handling errors.</p>
+        </article>
 
       </div><!-- /benefit-grid -->
 
@@ -750,12 +730,65 @@
     </div>
   </section>
 
-  <!-- ========== EARLY ACCESS REGISTRATION ========== -->
-  <!--
-    The registration form lives in the Hero Section above the fold (id="contactForm").
-    This section is kept as a landing anchor for all "Early Access" links across the page.
-  -->
-  <section class="section early-access-anchor" id="early-access">
+  <!-- ========== PROPOSED MEMBERSHIP OFFER ========== -->
+  <section class="section membership-section" id="membership" aria-labelledby="membership-title">
+    <div class="container">
+      <div class="section-header membership-header">
+        <p class="section-label">Planned Launch Offer</p>
+        <h2 class="section-title" id="membership-title">The SERICA Care Membership</h2>
+        <p class="section-desc">More value for your garment care. Discover our proposed membership packages with 10% additional service balance.</p>
+      </div>
+
+      <div class="membership-grid">
+        <article class="membership-card membership-card--essential">
+          <div class="membership-card-top">
+            <h3 class="membership-name">Essential</h3>
+            <span class="membership-bonus">+10% bonus balance</span>
+          </div>
+          <p class="membership-label">Proposed membership price</p>
+          <p class="membership-price">Rp500.000</p>
+          <div class="membership-value">
+            <p class="membership-label">Total service balance</p>
+            <p class="membership-balance">Rp550.000</p>
+            <p class="membership-extra">Includes Rp50.000 in bonus balance</p>
+          </div>
+        </article>
+
+        <article class="membership-card membership-card--signature">
+          <div class="membership-card-top">
+            <h3 class="membership-name">Signature</h3>
+            <span class="membership-bonus">+10% bonus balance</span>
+          </div>
+          <p class="membership-label">Proposed membership price</p>
+          <p class="membership-price">Rp1.000.000</p>
+          <div class="membership-value">
+            <p class="membership-label">Total service balance</p>
+            <p class="membership-balance">Rp1.100.000</p>
+            <p class="membership-extra">Includes Rp100.000 in bonus balance</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="membership-benefits">
+        <p class="membership-benefits-heading">Included in both proposed memberships</p>
+        <div class="membership-benefit-list">
+          <div class="membership-benefit">
+            <span class="membership-check" aria-hidden="true">&#10003;</span>
+            <div><strong>Pickup &amp; Delivery Included</strong><span>Within the planned service area, subject to launch terms.</span></div>
+          </div>
+          <div class="membership-benefit">
+            <span class="membership-check" aria-hidden="true">&#10003;</span>
+            <div><strong>Full SERICA Care Experience</strong><span>Access to planned garment care services, digital transparency and after-care support.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="membership-note">Coming soon to BSD City. These packages are proposed for launch; final membership terms, eligible services and delivery conditions will be confirmed upon launch. Bonus is service credit, not cash. Early Access registers your interest only &mdash; no purchase or payment is required today.</p>
+    </div>
+  </section>
+
+  <!-- ========== FINAL EARLY ACCESS CTA ========== -->
+  <section class="section early-access-anchor" id="launch-info">
     <div class="container">
 
       <div class="section-header">
@@ -796,7 +829,7 @@
           </div>
           <div>
             <p class="contact-info-label">Follow Us</p>
-            <p class="contact-info-value">Coming soon on Instagram</p>
+            <p class="contact-info-value"><a class="launch-instagram-link" href="https://www.instagram.com/serica.care/" target="_blank" rel="noopener noreferrer" aria-label="Follow @serica.care on Instagram (opens in a new tab)">@serica.care <span aria-hidden="true">&#8599;</span></a></p>
           </div>
         </div>
 
@@ -818,14 +851,14 @@
       </div><!-- /early-access-info-row -->
 
       <div class="early-access-cta-wrap">
-        <a href="#home" class="btn btn-primary">
+        <a href="#early-access" class="btn btn-primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                width="16" height="16" aria-hidden="true">
             <path d="M22 2L11 13"/>
             <polygon points="22 2 15 22 11 13 2 9 22 2"/>
           </svg>
-          Register at the Top
+          Join Early Access
         </a>
         <p class="early-access-privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -863,7 +896,7 @@
             <li><a href="#why-us">Why Us</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
             <li><a href="#coverage">Coverage</a></li>
-            <li><a href="#early-access">Early Access</a></li>
+            <li><a href="#membership">Membership</a></li>
           </ul>
         </div>
 
@@ -882,12 +915,15 @@
           <ul>
             <li><a href="#coverage">BSD City, Tangerang Selatan</a></li>
             <li><a href="#early-access">Join Early Access</a></li>
+            <li><a href="mailto:serica.care@gmail.com">serica.care@gmail.com</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>&copy; 2026 SERICA Care. All rights reserved.</p>
+        <a class="footer-privacy-link" id="footerPrivacyTrigger" href="#privacyPolicyModal"
+           aria-haspopup="dialog" aria-controls="privacyPolicyModal">Privacy Policy</a>
         <p>BSD City, Tangerang Selatan, Indonesia</p>
       </div>
     </div>
@@ -895,7 +931,7 @@
 
   <!-- ========== PRIVACY POLICY MODAL ========== -->
   <!--
-    Triggered by #privacyPolicyTrigger inside the hero form.
+    Triggered by the hero form and footer Privacy Policy links.
     Completely independent of the Early Access Thank You popup.
     id="privacyPolicyModal" — unique, no overlap with #earlyAccessModal.
   -->

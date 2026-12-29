@@ -544,16 +544,17 @@ function injectModalStyles() {
 
   /* ── Element references ── */
   const ppModal        = document.getElementById('privacyPolicyModal');
-  const ppTrigger      = document.getElementById('privacyPolicyTrigger');
+  const ppTriggers     = Array.from(document.querySelectorAll('#privacyPolicyTrigger, #footerPrivacyTrigger'));
   const ppClose        = document.getElementById('ppModalClose');
   const ppCloseBottom  = document.getElementById('ppModalCloseBottom');
   const ppBackdrop     = document.getElementById('ppBackdrop');
 
   /* Guard: bail if any required element is missing */
-  if (!ppModal || !ppTrigger || !ppClose || !ppCloseBottom || !ppBackdrop) return;
+  if (!ppModal || !ppTriggers.length || !ppClose || !ppCloseBottom || !ppBackdrop) return;
 
   /* ── State ── */
   let ppIsOpen        = false;
+  let ppActiveTrigger = null;
   let ppScrollY       = 0;      /* saved scroll position for body-lock */
   let ppKeydownHandle = null;   /* stored so it can be removed on close */
 
@@ -636,16 +637,19 @@ function injectModalStyles() {
     }
 
     /* Return focus to the trigger link */
-    ppTrigger.focus();
+    if (ppActiveTrigger) ppActiveTrigger.focus({ preventScroll: true });
   }
 
   /* ── Event bindings ── */
 
   /* Trigger: open modal — must not submit the form */
-  ppTrigger.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    openPpModal();
+  ppTriggers.forEach(trigger => {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      ppActiveTrigger = trigger;
+      openPpModal();
+    });
   });
 
   /* Top close button */
