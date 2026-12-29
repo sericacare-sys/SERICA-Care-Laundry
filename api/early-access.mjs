@@ -90,6 +90,39 @@ function validateInstagram(raw) {
 
 // ── Main handler ─────────────────────────────────────────────────────────────
 
+const ATTRIBUTION_FIELDS = {
+  utm_source:          'code',
+  utm_medium:          'code',
+  utm_campaign:        'name',
+  utm_term:            'name',
+  utm_content:         'name',
+  utm_id:              'id',
+  utm_source_platform: 'code',
+  adset_id:            'id',
+  ad_id:               'id',
+  placement:           'code',
+};
+
+function sanitizeAttributionValue(raw, type) {
+  if (typeof raw !== 'string') return '';
+  const value = raw.trim();
+  if (type === 'id') return /^\d{1,32}$/.test(value) ? value : '';
+  if (type === 'code') return /^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,63}$/.test(value) ? value : '';
+  // Campaign, ad set, and ad names: letters/numbers, spaces and common naming separators.
+  // Reject unexpected characters, including @, formula prefixes, controls and unresolved macros.
+  return /^[\p{L}\p{N}_][\p{L}\p{N} _.,|()&:+-]{0,159}$/u.test(value) ? value : '';
+}
+
+function sanitizeAttribution(raw) {
+  const attribution = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return attribution;
+  for (const [key, type] of Object.entries(ATTRIBUTION_FIELDS)) {
+    const value = sanitizeAttributionValue(raw[key], type);
+    if (value) attribution[key] = value;
+  }
+  return attribution;
+}
+
 export default async function handler(req, res) {
   // ── CORS headers (Vercel static-site self-origin) ──
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -170,6 +203,7 @@ export default async function handler(req, res) {
         secret:          SECRET,       // attached server-side only
         fullName:        cleanName,
         instagramUsername: cleanIG,
+        attribution: sanitizeAttribution(body.attribution),
       }),
     });
 

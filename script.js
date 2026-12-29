@@ -350,6 +350,43 @@ function setSubmitState(state) {
 }
 
 /* ── Submit handler ── */
+const ATTRIBUTION_FIELDS = {
+  utm_source:          'code',
+  utm_medium:          'code',
+  utm_campaign:        'name',
+  utm_term:            'name',
+  utm_content:         'name',
+  utm_id:              'id',
+  utm_source_platform: 'code',
+  adset_id:            'id',
+  ad_id:               'id',
+  placement:           'code',
+};
+
+function sanitizeAttributionValue(raw, type) {
+  if (typeof raw !== 'string') return '';
+  const value = raw.trim();
+  if (type === 'id') return /^\d{1,32}$/.test(value) ? value : '';
+  if (type === 'code') return /^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,63}$/.test(value) ? value : '';
+  // Campaign, ad set, and ad names: letters/numbers, spaces and common naming separators.
+  // Reject unexpected characters, including @, formula prefixes, controls and unresolved macros.
+  return /^[\p{L}\p{N}_][\p{L}\p{N} _.,|()&:+-]{0,159}$/u.test(value) ? value : '';
+}
+
+function readEarlyAccessAttribution() {
+  const attribution = {};
+  try {
+    const params = new URLSearchParams(window.location.search);
+    for (const [key, type] of Object.entries(ATTRIBUTION_FIELDS)) {
+      const value = sanitizeAttributionValue(params.get(key), type);
+      if (value) attribution[key] = value;
+    }
+  } catch (_) {
+    // Registration still works if attribution is unavailable.
+  }
+  return attribution;
+}
+
 contactForm.addEventListener('submit', async e => {
   e.preventDefault();
   clearErrors();
@@ -386,7 +423,7 @@ contactForm.addEventListener('submit', async e => {
     const response = await fetch('/api/early-access', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body:    JSON.stringify({ fullName, instagramUsername }),
+      body:    JSON.stringify({ fullName, instagramUsername, attribution: readEarlyAccessAttribution() }),
     });
 
     let data = null;
