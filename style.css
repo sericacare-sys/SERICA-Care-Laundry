@@ -3013,6 +3013,56 @@ dialog.pp-modal.pp-modal--open {
   color: var(--color-coco);
 }
 
+/* ── Full privacy notice content (scoped to the existing modal) ── */
+.pp-body .pp-updated,
+.pp-body .pp-attribution {
+  font-size: 0.8125rem;
+  color: var(--color-coco);
+}
+.pp-body .pp-contents {
+  border: 1px solid rgba(49, 25, 9, 0.1);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  background: rgba(153, 75, 37, 0.04);
+}
+.pp-body .pp-contents ol {
+  list-style: decimal;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.pp-body .pp-contents ol ol {
+  margin: 4px 0 6px;
+}
+.pp-body .pp-contents li {
+  margin: 5px 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.pp-body .pp-subheading,
+.pp-body .pp-detail-heading {
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 18px 0 8px;
+}
+.pp-body .pp-subheading { font-size: 1rem; }
+.pp-body .pp-detail-heading { font-size: 0.9375rem; }
+.pp-body .pp-subsection { margin-top: 18px; }
+.pp-body [id^="pp-policy-"] { scroll-margin-top: 12px; }
+.pp-body a {
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.pp-body a:focus-visible {
+  outline: 2px solid var(--color-coco);
+  outline-offset: 2px;
+}
+.pp-body .pp-attribution { margin-top: 18px; }
+
 /* ── Footer row (bottom close button) ── */
 .pp-footer {
   flex-shrink: 0;
